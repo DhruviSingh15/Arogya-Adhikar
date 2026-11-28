@@ -1,70 +1,89 @@
-# Welcome to your Lovable project
+# Aarogya Adhikar
 
-## Project info
+**Bridging the gap between Healthcare Rights, Legal Awareness, and Technology.**
 
-**URL**: https://lovable.dev/projects/7f865c99-1136-4349-b726-8803e3622d59
+Aarogya Adhikar is a technology-driven platform designed to improve awareness of healthcare rights and make relevant legal information and assistance more accessible.
 
-## How can I edit this code?
+## About the Project
 
-There are several ways of editing your application.
+Access to healthcare rights and awareness of legal protections can be challenging. Aarogya Adhikar aims to address this gap through a digital platform that brings healthcare awareness and legal accessibility together.
 
-**Use Lovable**
+## Key Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/7f865c99-1136-4349-b726-8803e3622d59) and start prompting.
+- Healthcare rights awareness
+- Access to relevant legal information
+- Digital platform for healthcare-related assistance
+- User-friendly interface
+- Technology-driven approach to social impact
 
-Changes made via Lovable will be committed automatically to this repo.
+## Technology Stack
 
-**Use your preferred IDE**
+- **Frontend:** React, TypeScript, Vite
+- **UI:** Tailwind CSS, shadcn/ui
+- **Backend / Services:** [Add the backend technologies used]
+- **Database:** [Add your database technology]
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Getting Started
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Prerequisites
 
-Follow these steps:
+- Node.js
+- npm
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Installation
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+1. Clone the repository:
 
-# Step 3: Install the necessary dependencies.
-npm i
+   ```bash
+   git clone https://github.com/DhruviSingh15/Arogya-Adhikar.git
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+2. Navigate to the project directory:
 
-**Edit a file directly in GitHub**
+   ```bash
+   cd Arogya-Adhikar
+   ```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+3. Install dependencies:
 
-**Use GitHub Codespaces**
+   ```bash
+   npm install
+   ```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+4. Start the development server:
 
-## What technologies are used for this project?
+   ```bash
+   npm run dev
+   ```
 
-This project is built with:
+5. Open the local URL displayed in your terminal.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Research Publication
 
-## How can I deploy this project?
+Our research paper on Aarogya Adhikar is published on IEEE Xplore.
 
-Simply open [Lovable](https://lovable.dev/projects/7f865c99-1136-4349-b726-8803e3622d59) and click on Share -> Publish.
+**IEEE Xplore:** https://ieeexplore.ieee.org/document/11794264
 
-## Can I connect a custom domain to my Lovable project?
+## Project Repository
+
+GitHub: https://github.com/DhruviSingh15/Arogya-Adhikar
+
+## Contributors
+
+- Dhruvi Singh
+- Hari Jadhav
+- Nieehanshu Hireh
+- Faheem Imandar
+- Anvay Hande
+
+## Acknowledgements
+
+We sincerely thank Prof. Palomi Gawali for her guidance, encouragement, and support throughout this project.
+
+---
+
+**Aarogya Adhikar**  
+*Technology for Healthcare Awareness and Legal Accessibility.*
 
 Yes, you can!
 
