@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, Upload, FileText, Shield, TrendingUp, CheckCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { ExplainabilityCard } from "@/components/ai/ExplainabilityCard";
+import { ExplainabilityCard, ExplanationData } from "@/components/ai/ExplainabilityCard";
 import { useToast } from "@/hooks/use-toast";
 
 type Language = 'en' | 'hi';
@@ -35,7 +35,7 @@ export function RiskPrediction({ language }: RiskPredictionProps) {
   const [files, setFiles] = useState<File[]>([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [results, setResults] = useState<RiskAnalysisResult | null>(null);
-  const [explanation, setExplanation] = useState<any>(null);
+  const [explanation, setExplanation] = useState<ExplanationData | null>(null);
   const { toast } = useToast();
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {

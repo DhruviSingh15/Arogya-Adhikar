@@ -76,10 +76,10 @@ async function generateQueryEmbedding(query: string): Promise<number[]> {
 
 async function performSemanticSearch(
   queryEmbedding: number[], 
-  filters: any, 
+  filters: Record<string, string>, 
   limit: number, 
   threshold: number
-): Promise<any[]> {
+): Promise<{ id: number; documents: { id: number; title: string; doc_type: string; category: string; tags: string; language: string; published_at: string; source_url: string } }[]> {
   
   // Build filter conditions
   let query = supabase
@@ -124,7 +124,7 @@ async function performSemanticSearch(
   return data || [];
 }
 
-async function performKeywordSearch(query: string, filters: any, limit: number): Promise<any[]> {
+async function performKeywordSearch(query: string, filters: Record<string, string>, limit: number): Promise<unknown[]> {
   let searchQuery = supabase
     .from('documents')
     .select(`
@@ -163,7 +163,7 @@ async function performKeywordSearch(query: string, filters: any, limit: number):
   return data || [];
 }
 
-function mergeSearchResults(semanticResults: any[], keywordResults: any[], limit: number): any[] {
+function mergeSearchResults(semanticResults: unknown[], keywordResults: unknown[], limit: number): unknown[] {
   const mergedMap = new Map();
   
   // Add semantic results with higher weight

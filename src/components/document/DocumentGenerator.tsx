@@ -14,6 +14,19 @@ interface DocumentGeneratorProps {
   language: 'en' | 'hi';
 }
 
+interface ExtractedData {
+  hospital_name?: string;
+  doctor_name?: string;
+  doctor_id?: string;
+  patient_name?: string;
+  patient_address?: string;
+  derived_subject?: string;
+  total_amount?: string;
+  bill_date?: string;
+  diagnosis?: string;
+  policy_number?: string;
+}
+
 export function DocumentGenerator({ language }: DocumentGeneratorProps) {
   const [documentType, setDocumentType] = useState('auto');
   const [details, setDetails] = useState({
@@ -26,7 +39,7 @@ export function DocumentGenerator({ language }: DocumentGeneratorProps) {
   const [evidenceFiles, setEvidenceFiles] = useState<File[]>([]);
   const [generatedDocument, setGeneratedDocument] = useState('');
   const [explanation, setExplanation] = useState<ExplanationData | null>(null);
-  const [extractedData, setExtractedData] = useState<any>(null);
+  const [extractedData, setExtractedData] = useState<ExtractedData | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
 

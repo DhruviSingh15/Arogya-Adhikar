@@ -23,18 +23,18 @@ serve(async (req) => {
     const safeJsonParse = (text: string) => {
       try {
         return JSON.parse(text);
-      } catch {
+      } catch (e) {
         const start = text.indexOf('{');
         const end = text.lastIndexOf('}');
         if (start !== -1 && end !== -1 && end > start) {
-          try { return JSON.parse(text.slice(start, end + 1)); } catch {}
+          try { return JSON.parse(text.slice(start, end + 1)); } catch (err) { /* Ignore parse errors */ }
         }
       }
       return null;
     };
 
     // Step 1: If evidence provided, extract patient/billing details and violation type
-    let extracted: any = null;
+    let extracted: Record<string, unknown> | null = null;
     if (Array.isArray(evidence) && evidence.length > 0) {
       const extractionPrompt = language === 'hi'
         ? `नीचे दिए गए दस्तावेज़/छवियों से निम्न फ़ील्ड सख्त JSON में निकालें। केवल JSON लौटाएं:
@@ -112,7 +112,7 @@ serve(async (req) => {
 }`;
 
       const extractionParts = [
-        ...evidence.map((f: any) => ({ inlineData: { mimeType: f.mimeType || 'application/pdf', data: f.data } })),
+        ...evidence.map((f: { mimeType?: string; data: string }) => ({ inlineData: { mimeType: f.mimeType || 'application/pdf', data: f.data } })),
         { text: extractionPrompt },
       ];
 
@@ -187,7 +187,7 @@ serve(async (req) => {
       body: JSON.stringify({
         contents: [{ parts: [{ text: instruction }] }],
         generationConfig: { temperature: 0.3, maxOutputTokens: 2000 },
-      } as any),
+      }),
     });
 
     const data = await genRes.json();
@@ -225,7 +225,7 @@ serve(async (req) => {
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error in generate-document function:', error);
     return new Response(JSON.stringify({ error: error.message }), {
       status: 500,

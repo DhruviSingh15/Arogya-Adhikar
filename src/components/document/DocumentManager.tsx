@@ -23,7 +23,7 @@ export function DocumentManager({ language }: DocumentManagerProps) {
   const handleSearch = async () => {
     if (!searchQuery.trim()) return;
     
-    const filters: any = { language };
+    const filters: Record<string, string> = { language };
     if (selectedType) filters.doc_type = selectedType;
     if (selectedCategory) filters.category = selectedCategory;
     

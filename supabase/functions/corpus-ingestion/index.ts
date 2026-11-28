@@ -45,7 +45,7 @@ serve(async (req) => {
   }
 });
 
-async function ingestDocument(data: any) {
+async function ingestDocument(data: Record<string, unknown>) {
   const { title, content, doc_type, source_url, category, tags, language = 'en' } = data;
   
   // Create checksum for deduplication
@@ -168,7 +168,7 @@ function estimateTokens(text: string): number {
   return Math.ceil(text.length / 4);
 }
 
-async function ingestFromUrl(data: any) {
+async function ingestFromUrl(data: Record<string, unknown>) {
   const { url, doc_type = 'general', category, language = 'en' } = data || {};
   if (!url) {
     return new Response(JSON.stringify({ error: 'URL is required' }), {
@@ -190,13 +190,13 @@ async function ingestFromUrl(data: any) {
     }
 
     const html = await res.text();
-    const titleMatch = html.match(/<title[^>]*>([^<]+)<\\/title>/i);
+    const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
     const title = (titleMatch ? titleMatch[1] : url).trim().slice(0, 200);
 
     // Remove scripts, styles, and comments
     const cleaned = html
-      .replace(/<script[\s\S]*?<\\/script>/gi, '')
-      .replace(/<style[\s\S]*?<\\/style>/gi, '')
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
       .replace(/<!--[\s\S]*?-->/g, '');
 
     // Add line breaks for common block elements, then strip tags
@@ -231,7 +231,7 @@ async function ingestFromUrl(data: any) {
   }
 }
 
-async function scrapeIndiaCode(data: any) {
+async function scrapeIndiaCode(data: Record<string, unknown>) {
   // Placeholder for India Code scraping
   // In production, implement web scraping for indiacode.nic.in
   return new Response(JSON.stringify({ 
@@ -242,7 +242,7 @@ async function scrapeIndiaCode(data: any) {
   });
 }
 
-async function fetchNHADocuments(data: any) {
+async function fetchNHADocuments(data: Record<string, unknown>) {
   // Placeholder for NHA document fetching
   return new Response(JSON.stringify({ 
     message: 'NHA document fetching not yet implemented',
@@ -252,7 +252,7 @@ async function fetchNHADocuments(data: any) {
   });
 }
 
-async function fetchJudgments(data: any) {
+async function fetchJudgments(data: Record<string, unknown>) {
   // Placeholder for judgment fetching via IndianKanoon API
   return new Response(JSON.stringify({ 
     message: 'Judgment fetching not yet implemented',

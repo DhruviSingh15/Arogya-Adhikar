@@ -8,7 +8,7 @@ import { Upload, File, X, CheckCircle } from 'lucide-react';
 import { useDocumentIngestion, DocumentIngestionRequest } from '@/hooks/useDocumentIngestion';
 
 interface FileUploadProps {
-  onUploadComplete?: (result: any) => void;
+  onUploadComplete?: (result: unknown) => void;
   language: 'en' | 'hi';
 }
 
@@ -16,7 +16,7 @@ interface UploadFile {
   file: File;
   progress: number;
   status: 'pending' | 'uploading' | 'success' | 'error';
-  result?: any;
+  result?: unknown;
   error?: string;
 }
 
