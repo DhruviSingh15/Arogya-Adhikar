@@ -16,12 +16,6 @@ Access to healthcare rights and awareness of legal protections can be challengin
 - User-friendly interface
 - Technology-driven approach to social impact
 
-## Technology Stack
-
-- **Frontend:** React, TypeScript, Vite
-- **UI:** Tailwind CSS, shadcn/ui
-- **Backend / Services:** [Add the backend technologies used]
-- **Database:** [Add your database technology]
 
 ## Getting Started
 
